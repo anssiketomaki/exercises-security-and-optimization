@@ -12,7 +12,7 @@ fi
 error() {
     if [ $? -ne 0 ]; then
     echo "Error!"
-    exit 122
+    exit 1
     fi
 }
 
