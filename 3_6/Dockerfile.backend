@@ -13,7 +13,7 @@ WORKDIR /usr/src/app
 COPY code/example-backend .
 
 RUN go build && \
-    rm -rf *.go && \
+    rm -rf *.go cache common controller go.mod go.sum pgconnection router && \
     apt-get purge -y --auto-remove curl && \
     rm -rf /var/lib/apt/lists/* && \
     useradd -m appuser && \
