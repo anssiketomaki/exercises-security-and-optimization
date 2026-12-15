@@ -1,0 +1,17 @@
+FROM golang:1.16-alpine AS build
+WORKDIR /usr/src/app
+COPY code/example-backend .
+RUN CGO_ENABLED=0 go build -o /out/server .
+
+
+FROM scratch
+
+WORKDIR /app
+ENV REQUEST_ORIGIN=http://localhost:5001
+EXPOSE 8080
+
+# the test program:
+COPY --from=build /out/server /app/server
+COPY --from=golang:1.16-alpine /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+# ENTRYPOINT ["/golang-docker-scratch"]
+CMD [ "/app/server" ]
