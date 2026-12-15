@@ -13,5 +13,4 @@ EXPOSE 8080
 # the test program:
 COPY --from=build /out/server /app/server
 COPY --from=golang:1.16-alpine /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
-# ENTRYPOINT ["/golang-docker-scratch"]
 CMD [ "/app/server" ]
