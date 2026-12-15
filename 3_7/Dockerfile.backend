@@ -1,0 +1,16 @@
+FROM golang:1.16-alpine 
+
+ENV REQUEST_ORIGIN=http://localhost:5001
+EXPOSE 8080
+WORKDIR /usr/src/app
+
+COPY code/example-backend .
+
+RUN go build && \
+    rm -rf *.go cache common controller go.mod go.sum pgconnection router && \
+    adduser -D appuser && \
+    chown -R appuser /usr/src/app
+
+USER appuser
+
+CMD [ "./server" ]
