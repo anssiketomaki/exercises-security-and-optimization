@@ -1,4 +1,4 @@
-docker build --platform linux/amd64 -t backend-alpine -f Dockerfile.backend ..
+docker build -t backend-alpine -f Dockerfile.backend ..
 docker run --rm -p 127.0.0.1:8080:8080 -it backend
 
 docker build -t frontend-alpine -f Dockerfile.frontend ..
