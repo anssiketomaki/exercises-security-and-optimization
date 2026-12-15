@@ -1,0 +1,5 @@
+docker build --platform linux/amd64 -t backend -f Dockerfile.backend ..
+docker run -p 127.0.0.1:8080:8080 -it backend
+
+docker build -t frontend -f Dockerfile.frontend ..
+docker run -p 127.0.0.1:5001:5001 -it frontend
