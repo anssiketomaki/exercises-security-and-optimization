@@ -1,0 +1,24 @@
+FROM golang:1.27
+
+RUN apt update && \
+    apt install -y curl && \
+    rm -rf /usr/local/go && \
+    curl -sL https://go.dev/dl/go1.16.15.linux-amd64.tar.gz | tar -C /usr/local -xzf -
+
+ENV PATH="/usr/local/go/bin:${PATH}"
+ENV REQUEST_ORIGIN=http://localhost:5001
+EXPOSE 8080
+WORKDIR /usr/src/app
+
+COPY code/example-backend .
+
+RUN go build && \
+    rm -rf *.go && \
+    apt-get purge -y --auto-remove curl && \
+    rm -rf /var/lib/apt/lists/* && \
+    useradd -m appuser && \
+    chown appuser .
+
+USER appuser
+
+CMD [ "./server" ]
